@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tessya Segre-Lewis | AI & Data Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0a0f1a;
+  --bg-secondary: #0f1629;
+  --bg-card: #141c30;
+  --bg-card-hover: #1a2540;
+  --teal-bright: #2dd4bf;
+  --teal-mid: #14b8a6;
+  --teal-dark: #0d9488;
+  --teal-glow: rgba(45, 212, 191, 0.15);
+  --teal-glow-strong: rgba(45, 212, 191, 0.25);
+  --text-primary: #e8edf5;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border: rgba(45, 212, 191, 0.12);
+  --border-hover: rgba(45, 212, 191, 0.3);
+  --gradient-teal: linear-gradient(135deg, #2dd4bf, #14b8a6, #0d9488);
+  --font-body: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--teal-dark) var(--bg-primary);
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── NOISE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(10, 15, 26, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 0;
+}
+nav .nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+nav .logo {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--teal-bright);
+  letter-spacing: 0.08em;
+}
+nav .logo span { color: var(--text-muted); }
+nav ul { list-style: none; display: flex; gap: 2rem; }
+nav a {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  transition: color 0.3s;
+}
+nav a:hover { color: var(--teal-bright); }
+
+/* ── SECTIONS ── */
+section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--teal-mid);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-top: 5rem;
+}
+
+.hero-bg {
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, var(--teal-glow) 0%, transparent 70%);
+  pointer-events: none;
+  animation: pulse 8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.08); }
+}
+
+.hero-content { position: relative; z-index: 2; max-width: 720px; }
+
+.hero-greeting {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--teal-bright);
+  margin-bottom: 1rem;
+  letter-spacing: 0.06em;
+}
+
+.hero-name {
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+  background: linear-gradient(135deg, var(--text-primary) 0%, var(--teal-bright) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-tagline {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  max-width: 550px;
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
+
+.hero-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--gradient-teal);
+  color: var(--bg-primary);
+}
+.btn-primary:hover {
+  box-shadow: 0 4px 24px var(--teal-glow-strong);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border-hover);
+  color: var(--teal-bright);
+}
+.btn-outline:hover {
+  background: var(--teal-glow);
+  border-color: var(--teal-bright);
+}
+
+/* ── ABOUT ── */
+#about { border-top: 1px solid var(--border); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-top: 2rem;
+}
+
+.about-text p {
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  font-weight: 300;
+}
+
+.about-details { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.detail-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.4rem;
+  transition: border-color 0.3s, background 0.3s;
+}
+.detail-card:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-card-hover);
+}
+
+.detail-card h4 {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--teal-mid);
+  margin-bottom: 0.4rem;
+}
+
+.detail-card p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 300;
+}
+
+/* ── SKILLS / CERTS ── */
+#skills { border-top: 1px solid var(--border); }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.skill-chip {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.skill-chip:hover {
+  border-color: var(--border-hover);
+  color: var(--teal-bright);
+  background: var(--bg-card-hover);
+}
+.skill-chip .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--teal-bright);
+  flex-shrink: 0;
+}
+
+.certs-section { margin-top: 3rem; }
+
+.cert-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.cert-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.3rem 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  transition: border-color 0.3s;
+}
+.cert-item:hover { border-color: var(--border-hover); }
+
+.cert-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--teal-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--teal-bright);
+  font-size: 1rem;
+}
+
+.cert-info h4 {
+  font-size: 0.92rem;
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+}
+.cert-info p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ── PROJECTS ── */
+#projects { border-top: 1px solid var(--border); }
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2.2rem;
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gradient-teal);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.project-card:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-card-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+.project-card:hover::before { opacity: 1; }
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+
+.project-card h3 {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.project-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border-radius: 4px;
+  background: var(--teal-glow);
+  color: var(--teal-bright);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.project-field {
+  margin-bottom: 1rem;
+}
+.project-field-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal-mid);
+  margin-bottom: 0.35rem;
+}
+.project-field p, .project-field ul {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  font-weight: 300;
+}
+.project-field ul {
+  list-style: none;
+  padding: 0;
+}
+.project-field ul li::before {
+  content: '→ ';
+  color: var(--teal-dark);
+}
+
+.project-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.tool-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 4px;
+  background: rgba(45, 212, 191, 0.08);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+/* ── RESUME ── */
+#resume {
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.resume-cta {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 3rem;
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+.resume-cta p {
+  color: var(--text-secondary);
+  font-weight: 300;
+  max-width: 500px;
+}
+
+/* ── CONTACT ── */
+#contact { border-top: 1px solid var(--border); text-align: center; }
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav ul { gap: 1rem; }
+  nav a { font-size: 0.78rem; }
+  section { padding: 4rem 1.5rem; }
+  .about-grid { grid-template-columns: 1fr; }
+  .hero-name { font-size: 2.4rem; }
+  .project-header { flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+  nav .nav-inner { flex-direction: column; gap: 0.8rem; }
+  nav ul { gap: 0.8rem; }
+  .hero-links { flex-direction: column; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ── ANIMATIONS ── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">tess<span>.dev</span></div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-greeting">// hello, I'm</p>
+    <h1 class="hero-name">Tessya Segre-Lewis</h1>
+    <p class="hero-tagline">Aspiring Data & AI Professional blending analytical precision with creative problem-solving. Currently building intelligent applications and pursuing a career in data analytics, AI engineering, and tech.</p>
+    <div class="hero-links">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#resume" class="btn btn-outline">Download Resume</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about" class="fade-in">
+  <p class="section-label">// 01. About Me</p>
+  <h2 class="section-title">Background & Goals</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a career-changer with a background in sales management and customer solutions, now building a new path in data and AI. My experience at Dillard's and Spectrum gave me strong communication, problem-solving, and client-facing skills — and now I'm channeling that energy into technical work.</p>
+      <p>I'm currently completing my Associate of Arts at Central Piedmont Community College (graduating Summer 2026) with a focus on Economics, Statistics, and Programming. I'm also a graduate of the Road to Hire AI Skills Accelerator, where I earned certifications across Claude, Gemini, and OpenAI platforms.</p>
+      <p>I'm drawn to roles where I can combine analytical thinking with real-world impact — whether that's building data pipelines, developing AI-powered tools, or translating complex data into actionable insights.</p>
+    </div>
+    <div class="about-details">
+      <div class="detail-card">
+        <h4>Location</h4>
+        <p>Charlotte, NC</p>
+      </div>
+      <div class="detail-card">
+        <h4>Education</h4>
+        <p>Associate of Arts — Central Piedmont Community College (Summer 2026)</p>
+      </div>
+      <div class="detail-card">
+        <h4>Career Focus</h4>
+        <p>Data Analytics · AI Engineering · Business Intelligence · Python Development</p>
+      </div>
+      <div class="detail-card">
+        <h4>Industries of Interest</h4>
+        <p>FinTech · Healthcare Tech · E-Commerce · SaaS</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS & CERTS ── -->
+<section id="skills" class="fade-in">
+  <p class="section-label">// 02. Skills & Certifications</p>
+  <h2 class="section-title">AI & Technical Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-chip"><span class="dot"></span>Python</div>
+    <div class="skill-chip"><span class="dot"></span>AI Prompt Engineering</div>
+    <div class="skill-chip"><span class="dot"></span>scikit-learn (ML)</div>
+    <div class="skill-chip"><span class="dot"></span>Flask</div>
+    <div class="skill-chip"><span class="dot"></span>API Integration</div>
+    <div class="skill-chip"><span class="dot"></span>Data Analysis</div>
+    <div class="skill-chip"><span class="dot"></span>Make.com Automation</div>
+    <div class="skill-chip"><span class="dot"></span>Claude AI</div>
+    <div class="skill-chip"><span class="dot"></span>Google Gemini</div>
+    <div class="skill-chip"><span class="dot"></span>ChatGPT / OpenAI</div>
+    <div class="skill-chip"><span class="dot"></span>Google Sheets</div>
+    <div class="skill-chip"><span class="dot"></span>HTML / CSS</div>
+    <div class="skill-chip"><span class="dot"></span>SQL (Learning)</div>
+    <div class="skill-chip"><span class="dot"></span>Statistics</div>
+    <div class="skill-chip"><span class="dot"></span>Git & GitHub</div>
+    <div class="skill-chip"><span class="dot"></span>Customer Solutions</div>
+  </div>
+
+  <div class="certs-section">
+    <h3 class="section-title" style="font-size:1.5rem;">Certifications</h3>
+    <div class="cert-list">
+      <div class="cert-item">
+        <div class="cert-icon">A</div>
+        <div class="cert-info">
+          <h4>Claude 101</h4>
+          <p>Anthropic</p>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">A</div>
+        <div class="cert-info">
+          <h4>AI Fluency: Framework and Foundations</h4>
+          <p>Anthropic</p>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">G</div>
+        <div class="cert-info">
+          <h4>AI Fluency for Students</h4>
+          <p>Anthropic</p>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">O</div>
+        <div class="cert-info">
+          <h4>Introduction to Agent Skills</h4>
+          <p>OpenAI</p>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">★</div>
+        <div class="cert-info">
+          <h4>AI Fundamentals Certification</h4>
+          <p>DataCamp</p>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">R</div>
+        <div class="cert-info">
+          <h4>AI Skills Accelerator Graduate</h4>
+          <p>Road to Hire</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects" class="fade-in">
+  <p class="section-label">// 03. Projects</p>
+  <h2 class="section-title">Featured Work</h2>
+  <div class="projects-grid">
+
+    <!-- PROJECT 1: JobApp (AI Agent Project) -->
+    <div class="project-card">
+      <div class="project-header">
+        <h3>JobApp — AI-Powered Job Matcher</h3>
+        <span class="project-tag">AI Agent Project</span>
+      </div>
+      <div class="project-field">
+        <p class="project-field-label">Problem Statement</p>
+        <p>Entry-level job seekers waste hours scrolling through irrelevant postings. There's no easy way to match a student's specific skills and interests to real job listings using intelligent filtering.</p>
+      </div>
+      <div class="project-field">
+        <p class="project-field-label">Tools Used</p>
+        <div class="project-tools">
+          <span class="tool-badge">Python</span>
+          <span class="tool-badge">Flask</span>
+          <span class="tool-badge">Adzuna API</span>
+          <span class="tool-badge">Groq API (LLM)</span>
+          <span class="tool-badge">scikit-learn (KNN)</span>
+          <span class="tool-badge">HTML/CSS</span>
+        </div>
+      </div>
+      <div class="project-field">
+        <p class="project-field-label">Prompts & Approach</p>
+        <p>Used Groq's LLM API to generate intelligent job-match scores by prompting the model to evaluate alignment between a user's skill profile and each job listing's requirements. The KNN algorithm clusters similar roles so users can discover related opportunities they might not have searched for directly.</p>
+      </div>
+      <div class="project-field">
+        <p class="project-field-label">Output & Result</p>
+        <p>A full-stack web application with a Flask backend and responsive frontend. Users input their skills and preferences, and the app returns ranked, relevant job listings pulled live from the Adzuna API. Built and presented at the Bank of America Code-A-Thon. The project demonstrates end-to-end AI agent behavior: taking user input, autonomously querying external data, applying ML logic, and returning actionable results.</p>
+      </div>
+    </div>
+
+    <!-- PROJECT 2: Resume Screening Tool -->
+    <div class="project-card">
+      <div class="project-header">
+        <h3>AI-Powered Resume Screening Tool</h3>
+        <span class="project-tag">AI Project</span>
+      </div>
+      <div class="project-field">
+        <p class="project-field-label">Problem Statement</p>
+        <p>Hiring managers and recruiters spend significant time manually reviewing resumes. There's a need for an intelligent tool that can quickly evaluate resumes against job descriptions and surface the best-fit candidates.</p>
+      </div>
+      <div class="project-field">
+        <p class="project-field-label">Tools Used</p>
+        <div class="project-tools">
+          <span class="tool-badge">Python</span>
+          <span class="tool-badge">AI/LLM APIs</span>
+          <span class="tool-badge">NLP</span>
+        </div>
+      </div>
+      <div class="project-field">
+        <p class="project-field-label">Prompts & Approach</p>
+        <p>Designed prompts that instruct the AI to compare resume content against job description requirements, scoring candidates on skill match, experience relevance, and qualification alignment.</p>
+      </div>
+      <div class="project-field">
+        <p class="project-field-label">Output & Result</p>
+        <p>A screening tool that automates the initial resume review process, providing match scores and highlighting key qualification gaps or strengths — reducing manual review time and improving candidate shortlisting accuracy.</p>
+      </div>
+    </div>
+
+    <!-- PROJECT 3: Make.com Job Search Automation -->
+    <div class="project-card">
+      <div class="project-header">
+        <h3>Job Search Automation Pipeline</h3>
+        <span class="project-tag">AI Automation</span>
+      </div>
+      <div class="project-field">
+        <p class="project-field-label">Problem Statement</p>
+        <p>Manually searching for jobs across platforms, evaluating fit, and organizing results in a spreadsheet is tedious and time-consuming — especially for job seekers applying to many roles.</p>
+      </div>
+      <div class="project-field">
+        <p class="project-field-label">Tools Used</p>
+        <div class="project-tools">
+          <span class="tool-badge">Make.com</span>
+          <span class="tool-badge">SerpApi</span>
+          <span class="tool-badge">Google Gemini AI</span>
+          <span class="tool-badge">Google Sheets</span>
+          <span class="tool-badge">Gmail</span>
+        </div>
+      </div>
+      <div class="project-field">
+        <p class="project-field-label">Prompts & Approach</p>
+        <p>Built a multi-module Make.com pipeline: Google Sheets triggers a SerpApi job search, results pass through Gemini AI with role-specific prompts to evaluate fit, score relevance, and extract key details. Gemini was separated into discrete pipeline roles rather than a single all-in-one prompt for better accuracy.</p>
+      </div>
+      <div class="project-field">
+        <p class="project-field-label">Output & Result</p>
+        <p>A fully automated workflow that searches for jobs, evaluates each one with AI, and populates a structured Google Sheet with scores, summaries, and application links — turning hours of manual research into a one-click process.</p>
+      </div>
+    </div>
+
+    <!-- PROJECT 4: Structured Prompt Engineering -->
+    <div class="project-card">
+      <div class="project-header">
+        <h3>Structured Prompt Engineering for Productivity & Career Planning</h3>
+        <span class="project-tag">Prompt Engineering</span>
+      </div>
+      <div class="project-field">
+        <p class="project-field-label">Problem Statement</p>
+        <p>Working full-time while studying and transitioning careers creates overwhelming complexity — from managing daily tasks to preparing for networking events to condensing training material. Generic AI interactions produce generic results, so I needed a disciplined prompting approach to get output I could actually use.</p>
+      </div>
+      <div class="project-field">
+        <p class="project-field-label">Tools Used</p>
+        <div class="project-tools">
+          <span class="tool-badge">Claude AI</span>
+          <span class="tool-badge">Google Gemini</span>
+          <span class="tool-badge">ChatGPT</span>
+          <span class="tool-badge">Notion</span>
+        </div>
+      </div>
+      <div class="project-field">
+        <p class="project-field-label">Prompts & Approach</p>
+        <p>Developed a structured prompt format using four components — Ask, Requirements, Context, and Examples — applied across four real use cases: organizing a to-do list into a prioritized productivity system, designing a phased technical project plan, preparing elevator pitches and recruiter Q&A for career fairs, and condensing AI training notes into study-ready material. Each prompt included explicit good/bad output examples to steer the model toward actionable, well-organized results.</p>
+      </div>
+      <div class="project-field">
+        <p class="project-field-label">Output & Result</p>
+        <p>Produced a reusable prompt library that delivers consistent, high-quality AI output across productivity, project planning, career prep, and study domains. The structured format eliminated vague or overly generic responses and created templates I continue to use daily. This project demonstrates that prompt engineering is a repeatable skill — not guesswork — and that clear structure dramatically improves AI utility.</p>
+      </div>
+    </div>
+
+    <!-- PROJECT 5: Prompt & Pattern Library -->
+    <div class="project-card">
+      <div class="project-header">
+        <h3>Personal Prompt & Pattern Library</h3>
+        <span class="project-tag">AI Fluency</span>
+      </div>
+      <div class="project-field">
+        <p class="project-field-label">Problem Statement</p>
+        <p>Most people use AI inefficiently because they don't have a systematic approach to prompting. Without a personal framework, prompts are inconsistent and results are unpredictable.</p>
+      </div>
+      <div class="project-field">
+        <p class="project-field-label">Tools Used</p>
+        <div class="project-tools">
+          <span class="tool-badge">Claude AI</span>
+          <span class="tool-badge">Google Gemini</span>
+          <span class="tool-badge">ChatGPT</span>
+        </div>
+      </div>
+      <div class="project-field">
+        <p class="project-field-label">Prompts & Approach</p>
+        <p>Through weeks of structured AI use, I identified two distinct modes in my own prompting behavior — "Clarity Mode" (precise, structured prompts for technical tasks) and "Voice Mode" (conversational, iterative prompts for creative work). I cataloged my most effective prompts and organized them into reusable patterns.</p>
+      </div>
+      <div class="project-field">
+        <p class="project-field-label">Output & Result</p>
+        <p>A documented personal framework for AI interaction that improved my consistency and output quality. The library includes prompt templates for resume tailoring, data analysis, code debugging, and content creation — each categorized by mode and use case.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── RESUME ── -->
+<section id="resume" class="fade-in">
+  <p class="section-label">// 04. Resume</p>
+  <h2 class="section-title">Download My Resume</h2>
+  <div class="resume-cta">
+    <p>My resume includes AI skills, project highlights, certifications, and a link back to this portfolio. Available for download below.</p>
+    <a href="#" class="btn btn-primary">📄 Download Resume (PDF)</a>
+    <p style="font-size:0.8rem; color:var(--text-muted);">Last updated April 2026</p>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact" class="fade-in">
+  <p class="section-label">// 05. Get In Touch</p>
+  <h2 class="section-title">Let's Connect</h2>
+  <p style="color:var(--text-secondary); font-weight:300; max-width:500px; margin:0 auto 1.5rem;">I'm actively seeking entry-level opportunities in data analytics, AI engineering, and tech in the Charlotte, NC area. Let's talk!</p>
+  <div class="contact-links">
+    <a href="mailto:tesskl_02@icloud.com" class="btn btn-outline">Email Me</a>
+    <a href="https://www.linkedin.com/in/tessya-segre-lewis/" class="btn btn-outline" target="_blank">LinkedIn</a>
+    <a href="https://github.com/elomini2000-cpu" class="btn btn-outline" target="_blank">GitHub</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>2026 Tessya Segre-Lewis</p>
+</footer>
+
+<!-- ── SCROLL ANIMATIONS ── -->
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
